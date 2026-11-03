@@ -1,15 +1,19 @@
 # Redirecciones de Cloudflare Pages.
 #
-# Las tres primeras sustituyen a los ficheros stub con meta refresh, que
-# devuelven 200 y hacen que Google tarde en consolidar la URL nueva. Un 301
-# de verdad traspasa la autoridad y se resuelve antes de descargar nada.
-#
-# Los stub se quedan en el repo hasta comprobar con curl que Cloudflare da
-# prioridad a esta regla sobre el fichero estatico del mismo nombre.
+# Paginas de servicios retiradas el 3-11-2026.
+# Todas sus URLs, nuevas y viejas, van a la portada.
 
-/ecommerce-web.html   /analitica-web/           301
-/data-analyst.html    /business-intelligence/   301
-/data-science.html    /data-science/            301
+/ecommerce-web.html       /   301
+/data-analyst.html        /   301
+/data-science.html        /   301
+/analitica-web           /   301
+/analitica-web/*          /   301
+/business-intelligence    /   301
+/business-intelligence/*  /   301
+/data-science             /   301
+/data-science/*           /   301
+/curso-ga4                /   301
+/curso-ga4/*              /   301
 
 # Rutas viejas que aun circulan por LinkedIn
 /recruiters           /recruiters/              301
