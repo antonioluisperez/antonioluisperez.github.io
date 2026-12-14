@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light" />
 
     <title>Analytics Copilot | Extensión de Chrome para QA de analítica</title>
-    <meta name="description" content="10 herramientas para auditar GA4, GTM, Google Ads y Consent Mode desde Chrome: sesión, atribución, conversiones y capturas anotadas. Gratis y open source." />
+    <meta name="description" content="10 herramientas para auditar GA4, GTM, Google Ads, Meta y Consent Mode desde Chrome. Recorrido de compra, Consent Mode, dataLayer y capturas anotadas. Gratis y open source." />
     <meta name="author" content="Antonio Luis Pérez Carmona" />
     <link rel="canonical" href="https://antonioluisperez.com/analytics-copilot/" />
 
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Antonio Luis Pérez" />
     <meta property="og:url" content="https://antonioluisperez.com/analytics-copilot/" />
     <meta property="og:title" content="Analytics Copilot | Extensión de Chrome para QA de analítica web" />
-    <meta property="og:description" content="10 herramientas para auditar GA4, GTM, Google Ads y Consent Mode desde Chrome, con captura de página completa anotada. Gratis y open source." />
+    <meta property="og:description" content="Comprueba que GA4, Google Ads y Meta reciben cada venta, del anuncio a la compra. 10 herramientas de QA de analítica en Chrome, gratis y open source." />
     <meta property="og:image" content="https://antonioluisperez.com/analytics-copilot/img/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -31,8 +31,8 @@
                 "name": "Analytics Copilot",
                 "applicationCategory": "BrowserApplication",
                 "operatingSystem": "Chrome",
-                "description": "Extensión de Chrome con 10 herramientas de QA para analítica web: Consent Mode v2, sesión GA4 en tiempo real, atribución de Google Ads, generador de eventos de dataLayer y captura de página completa con editor de anotaciones. 100% local.",
-                "softwareVersion": "1.4.1",
+                "description": "Extensión de Chrome con 10 herramientas de QA para analítica web. Recorrido de compra para GA4, Google Ads y Meta, inspector y auditoría de Consent Mode v2, Debug del dataLayer, detector de tags y captura de página completa con editor de anotaciones. En español e inglés y 100% local.",
+                "softwareVersion": "1.11.0",
                 "releaseNotes": "https://github.com/antonioluisperez/analytics-copilot/releases",
                 "url": "https://antonioluisperez.com/analytics-copilot/",
                 "image": "https://antonioluisperez.com/analytics-copilot/img/og.jpg",
@@ -165,7 +165,7 @@
             <img class="reveal ext-logo" src="img/logo.svg" alt="Logo de Analytics Copilot" width="88" height="88" decoding="async" />
             <p class="reveal section__label">Extensión de Chrome gratuita y de código abierto</p>
             <h1 class="reveal section__title">Analytics Copilot</h1>
-            <p class="reveal section__lead">QA de analítica web en un clic para GA4, GTM, Google Ads y Consent Mode. 10 herramientas desde el popup o el panel de DevTools, sin abrir la pestaña Network. Funciona 100 % en local y no envía ningún dato a ningún servidor.</p>
+            <p class="reveal section__lead">QA de analítica web en un clic para GA4, GTM, Google Ads, Meta y Consent Mode. 10 herramientas en el popup, en el panel de DevTools o ancladas a la derecha del navegador, sin abrir la pestaña Network. En español e inglés. Funciona 100 % en local y no envía ningún dato a ningún servidor.</p>
 
             <p class="reveal hero__cta">
                 <a class="ext-install" href="https://chromewebstore.google.com/detail/analytics-copilot/icnecmnkghkklcjmolmmcljdodeglfpe" target="_blank" rel="noopener" data-track="extension_install_click" data-track-location="hero">Añadir a Chrome ↗</a>
@@ -173,7 +173,7 @@
             </p>
 
             <figure class="reveal ext-shot ext-shot--hero">
-                <img src="img/menu.webp" alt="Parrilla de las 10 herramientas de Analytics Copilot en el popup de Chrome, con los accesos a la captura en la cabecera" width="1280" height="800" decoding="async" />
+                <img src="img/menu.webp" alt="Inicio de Analytics Copilot con sus herramientas en 3 por 3 y los botones de captura, panel lateral y ajustes en la cabecera" width="1280" height="800" decoding="async" />
             </figure>
         </section>
 
@@ -183,20 +183,32 @@
 
             <div class="ext-grid">
                 <div class="reveal ext-item" style="--d:0ms">
-                    <h3>🔒 Consent</h3>
-                    <p>Inspector de Consent Mode v2: señales default y update, GCS/GCD decodificado, modo Básico frente a Avanzado, hits de Google con su estado de consentimiento al disparo y auditoría con 18 reglas.</p>
+                    <h3>🍪 Recorrido de compra</h3>
+                    <p>Haz el camino de un cliente, del anuncio a la compra, y te dice si GA4, Google Ads y Meta reciben lo necesario para atribuir la venta. El clic guardado en su cookie, la sesión sin cortes entre dominios y la compra con su importe, moneda e ID.</p>
                 </div>
                 <div class="reveal ext-item" style="--d:60ms">
-                    <h3>🍪 Cookie Audit</h3>
-                    <p>Sesión GA4 en vivo con client_id y countdown de inactividad, atribución de Google Ads (gclid, _gcl_aw, Conversion Linker) y conversiones con value, currency, label y enhanced conversions.</p>
+                    <h3>🔒 Consent</h3>
+                    <p>Inspector de Consent Mode v2 con las señales default y update, el gcs y el gcd decodificados y lo que publica la CMP en TCF, GPP y GPC. Su auditoría de 29 reglas avisa también de los píxeles de Meta o TikTok que mandan datos sin consentimiento.</p>
                 </div>
-                <div class="reveal ext-item" style="--d:120ms">
-                    <h3>🏷 Tags</h3>
-                    <p>Detecta más de 40 herramientas de tracking con sus IDs y permite bloquearlas para pruebas.</p>
+                <div class="reveal ext-item ext-item--new" style="--d:120ms">
+                    <h3>📡 Debug <span class="ext-new">Nuevo en 1.10</span></h3>
+                    <p>Graba cada dataLayer.push de la pestaña, página a página, sin perderlo al cambiar de página o de dominio. Y lanza los tuyos, con el dataLayer.push() del funnel ecommerce completo.</p>
                 </div>
                 <div class="reveal ext-item" style="--d:0ms">
-                    <h3>📈 Eventos GA4</h3>
-                    <p>Generador de dataLayer.push() del funnel ecommerce completo.</p>
+                    <h3>🏷 Tags</h3>
+                    <p>Detecta más de 40 herramientas de tracking con sus IDs y permite bloquearlas para pruebas. Avisa del page_view duplicado, de emails en los hits de GA4 y de las instalaciones de Google tag que Google dejará de admitir.</p>
+                </div>
+                <div class="reveal ext-item" style="--d:60ms">
+                    <h3>🧪 Lab</h3>
+                    <p>Inyecta un GTM de prueba, empuja eventos al dataLayer y bloquea requests, solo en la web que estás probando.</p>
+                </div>
+                <div class="reveal ext-item" style="--d:120ms">
+                    <h3>📟 Consola</h3>
+                    <p>Captura console.* y errores JS, y sobrevive a las recargas.</p>
+                </div>
+                <div class="reveal ext-item" style="--d:0ms">
+                    <h3>📄 HTML</h3>
+                    <p>Copia o descarga el DOM renderizado.</p>
                 </div>
                 <div class="reveal ext-item" style="--d:60ms">
                     <h3>⏩ Time Travel</h3>
@@ -207,38 +219,25 @@
                     <p>Limpia cookies, storage y caché del sitio y recarga.</p>
                 </div>
                 <div class="reveal ext-item" style="--d:0ms">
-                    <h3>🧪 Lab</h3>
-                    <p>Inyecta GTM de prueba, push al dataLayer en JSON y bloqueo de requests.</p>
-                </div>
-                <div class="reveal ext-item" style="--d:60ms">
-                    <h3>📄 HTML</h3>
-                    <p>Copia o descarga el DOM renderizado.</p>
-                </div>
-                <div class="reveal ext-item" style="--d:120ms">
-                    <h3>📟 Consola</h3>
-                    <p>Captura console.* y errores JS, y sobrevive a las recargas.</p>
-                </div>
-                <div class="reveal ext-item ext-item--new" style="--d:0ms">
-                    <h3>📸 Captura <span class="ext-new">Nuevo en 1.4</span></h3>
-                    <p>Pantallazo de la página completa: hace scroll y cose la web entera en una sola imagen, ocultando cabeceras fijas para que no se repitan. Se abre en un editor donde señalar con flechas, cajas y texto, y difuminar datos sensibles (client_id, emails, transaction_id) antes de mandársela a un cliente. Copia la imagen anotada al portapapeles o descárgala como PNG.</p>
+                    <h3>📸 Captura</h3>
+                    <p>Pantallazo de la página completa. Hace scroll y cose la web entera en una sola imagen, ocultando cabeceras fijas para que no se repitan. Se abre en un editor donde señalar con flechas, cajas y texto, y difuminar datos sensibles (client_id, emails, transaction_id) antes de mandársela a nadie. Copia la imagen anotada al portapapeles o descárgala como PNG.</p>
                 </div>
             </div>
         </section>
 
         <section id="flow" class="section">
             <p class="reveal section__label">El flujo estrella</p>
-            <h2 class="reveal section__title">Audita un clic de anuncio real</h2>
-            <p class="reveal section__lead">La comprobación que en condiciones normales exige la pestaña Network, tres herramientas y paciencia, aquí es un recorrido guiado:</p>
+            <h2 class="reveal section__title">Sigue una venta del anuncio a la compra</h2>
+            <p class="reveal section__lead">La comprobación que en condiciones normales exige la pestaña Network, tres herramientas y paciencia, aquí es un recorrido guiado.</p>
 
             <div class="reveal ext-flow">
                 <ol>
-                    <li><strong>Inicia el Audit</strong> y haz clic en tu anuncio.</li>
-                    <li><strong>Verifica el gclid</strong>: comprueba que se guarda en la cookie _gcl_aw.</li>
-                    <li><strong>Completa la compra</strong> como lo haría un cliente.</li>
-                    <li><strong>Mira la conversión</strong>: value, currency y si el gclid viajó con ella.</li>
-                    <li><strong>Llévate la captura anotada</strong>: página completa, flechas sobre lo que falla y los datos del cliente difuminados, lista para el informe.</li>
+                    <li><strong>Abre Recorrido de compra</strong> y entra en la web como desde un anuncio, con su gclid o fbclid, o con los botones de prueba.</li>
+                    <li><strong>Navega y paga</strong>, también en la pasarela. Puedes cerrar la ventana, sigue grabando.</li>
+                    <li><strong>En la página de gracias, vuelve a abrirla.</strong> Verás qué recibió cada plataforma por tramos (aterrizaje, navegación y compra), con un veredicto arriba.</li>
+                    <li><strong>Llévate la captura anotada</strong> de la página completa, con flechas sobre lo que falla y los datos del cliente difuminados, lista para el informe.</li>
                 </ol>
-                <p>Detectar el problema, documentarlo y tapar los datos sensibles, todo dentro de la misma herramienta y sin que nada salga del navegador.</p>
+                <p>Lo que se manda desde servidor (CAPI o GTM server-side) no lo ve, y te lo dice. Todo lo demás lo detectas, lo documentas y tapas los datos sensibles sin que nada salga del navegador.</p>
             </div>
         </section>
 
@@ -246,25 +245,25 @@
             <p class="reveal section__label">Novedades</p>
             <h2 class="reveal section__title">Notas de versión</h2>
 
-            <article class="reveal release release--minor">
-                <p class="release__meta"><span class="release__tag">v1.4.1</span> <span class="release__date">Agosto de 2026</span></p>
-                <h3 class="release__title">Copiar la captura anotada al portapapeles</h3>
-                <p class="release__text">En la 1.4.0 el clic derecho sobre la captura mostraba "Copiar imagen" en gris, sin funcionar: el clic caía sobre la capa de anotación y no sobre la imagen, y aunque hubiera caído bien, el copiado nativo del navegador se habría llevado el fondo sin las anotaciones, que es justo lo que no sirve. Ahora el clic derecho abre un menú propio con "Copiar imagen con anotaciones" y "Descargar PNG", hay un botón Copiar en la barra y funciona con Ctrl o Cmd + C. Todo se compone en el navegador; sigue sin subirse nada y sin permisos nuevos.</p>
+            <article class="reveal release">
+                <p class="release__meta"><span class="release__tag">v1.11.0</span> <span class="release__date">14 de diciembre de 2026</span></p>
+                <h3 class="release__title">Cuatro avisos nuevos en Tags y Consent</h3>
+                <p class="release__text">Google convierte cada Google tag en un contenedor de GTM y en enero de 2027 cambia los snippets. Tags avisa si un ID G-, AW- o DC- se carga con gtm.js, o si la página configura etiquetas con <code>gtag('config')</code> cargando solo gtm.js. También avisa si un hit de GA4 lleva un email en la URL, el título, el user_id o un parámetro, y lo enseña oculto.</p>
+                <p class="release__text">Consent Mode solo controla las etiquetas de Google, así que Consent avisa si los píxeles de Meta, TikTok, Pinterest, Snapchat, LinkedIn, X o Reddit envían datos con ad_storage denegado. Y detecta la CMP que acepta sola, sin que nadie toque el banner. La auditoría pasa a 29 reglas y cada aviso ocupa una línea, con la explicación plegada detrás de "Más info".</p>
             </article>
 
             <article class="reveal release">
-                <p class="release__meta"><span class="release__tag">v1.4.0</span> <span class="release__date">22 de agosto de 2026</span></p>
-                <h3 class="release__title">Captura de página completa con editor de anotaciones</h3>
-                <figure class="release__shot">
-                    <img src="img/editor.webp" alt="Editor de anotaciones de Analytics Copilot sobre una captura de página completa, con la barra de flechas, cajas, texto y difuminado" width="1280" height="800" loading="lazy" decoding="async" />
-                    <figcaption>El editor: flechas, cajas, texto y difuminado sobre la página entera</figcaption>
-                </figure>
-                <p class="release__text"><code>chrome.tabs.captureVisibleTab</code> solo fotografía lo que se ve, así que la extensión recorre la página por tramos, los captura y los cose en un canvas. Funciona incluso cuando quien hace scroll no es el documento sino un contenedor interno, como pasa en los informes de GA4, y oculta las cabeceras fijas para que no salgan repetidas en cada tramo.</p>
-                <p class="release__text">La última captura queda guardada y se abre en un editor de anotaciones: flechas, cajas y texto que se pueden mover y reeditar después de crearlos, y una herramienta de difuminado que pixela muestreando la imagen original. El dato queda irrecuperable en el PNG; no es un efecto visual que alguien pueda deshacer.</p>
-                <p class="release__text">Todo ocurre en el navegador: la imagen se compone en un canvas local y se guarda en el IndexedDB del propio Chrome. Sin subidas, sin servidor, sin telemetría.</p>
-                <aside class="release__note">
-                    <p><strong>Por qué importa.</strong> Google retiró GoFullPage de la Chrome Web Store por incumplir su política de privacidad, y mucha gente de analítica la usaba a diario para documentar hallazgos. Analytics Copilot cubre ese hueco sin añadir un solo permiso nuevo: usa <code>activeTab</code>, que ya estaba concedido bajo gesto del usuario, y la imagen nunca sale de tu máquina.</p>
-                </aside>
+                <p class="release__meta"><span class="release__tag">v1.10.0</span> <span class="release__date">10 de diciembre de 2026</span></p>
+                <h3 class="release__title">Debug y la extensión anclada a la derecha</h3>
+                <p class="release__text">Pulsas grabar y navegas. Cada <code>dataLayer.push</code> aparece con todos sus datos, agrupado por la página en la que salió, y no se pierde al pasar a otro dominio, por ejemplo a la pasarela de pago. Se puede filtrar por evento, ocultar los gtm.* y copiar todo en JSON. El generador de eventos de GA4 es ahora su pestaña "Lanzar un evento", así que ves y lanzas pushes en el mismo sitio.</p>
+                <p class="release__text">Un botón nuevo en la cabecera abre la extensión en el panel lateral de Chrome, que se queda abierto mientras usas la web y sigue a la pestaña en la que estés.</p>
+            </article>
+
+            <article class="reveal release">
+                <p class="release__meta"><span class="release__tag">v1.8.0</span> <span class="release__date">30 de noviembre de 2026</span></p>
+                <h3 class="release__title">Recorrido de compra, inglés y logo nuevo</h3>
+                <p class="release__text">El Cookie Audit pasa a ser el Recorrido de compra. Lee los hits que el navegador manda a GA4, Google Ads y Meta y comprueba que el clic se guarda en <code>_gcl_aw</code> y <code>_fbc</code>, que la sesión de GA4 no se corta, que el salto a otro dominio lleva <code>_gl</code> y que la compra llega con value, currency, transaction_id, conversiones mejoradas y eventID.</p>
+                <p class="release__text">Toda la interfaz está en español e inglés, Consent abre con un veredicto claro y la extensión estrena el logo de las hojas en A.</p>
                 <p class="release__links">
                     <a href="https://github.com/antonioluisperez/analytics-copilot/releases" target="_blank" rel="noopener">Historial completo de versiones ↗</a>
                 </p>
@@ -277,19 +276,19 @@
 
             <div class="ext-shots">
                 <figure class="reveal ext-shot" style="--d:0ms">
-                    <img src="img/consent-mode.webp" alt="Inspector de Consent Mode v2 de Analytics Copilot" width="1280" height="800" loading="lazy" decoding="async" />
-                    <figcaption>Inspector de Consent Mode</figcaption>
+                    <img src="img/recorrido.webp" alt="Recorrido de compra de Analytics Copilot con el veredicto y los tramos de aterrizaje y navegación" width="1280" height="800" loading="lazy" decoding="async" />
+                    <figcaption>Recorrido de compra</figcaption>
                 </figure>
                 <figure class="reveal ext-shot" style="--d:70ms">
-                    <img src="img/cookies.webp" alt="Cookie Audit con la sesión GA4 y la atribución de Google Ads" width="1280" height="800" loading="lazy" decoding="async" />
-                    <figcaption>Cookie Audit: sesión y atribución</figcaption>
+                    <img src="img/consent-mode.webp" alt="Inspector de Consent Mode v2 de Analytics Copilot con el veredicto y las siete señales" width="1280" height="800" loading="lazy" decoding="async" />
+                    <figcaption>Inspector de Consent Mode</figcaption>
                 </figure>
-                <figure class="reveal ext-shot" style="--d:140ms">
-                    <img src="img/push-event.webp" alt="Generador de eventos GA4 de dataLayer" width="1280" height="800" loading="lazy" decoding="async" />
-                    <figcaption>Generador de eventos GA4</figcaption>
+                <figure class="reveal ext-shot" style="--d:0ms">
+                    <img src="img/debug.webp" alt="Debug de Analytics Copilot con los pushes del dataLayer agrupados por página" width="1280" height="800" loading="lazy" decoding="async" />
+                    <figcaption>Debug del dataLayer, página a página</figcaption>
                 </figure>
-                <figure class="reveal ext-shot" style="--d:210ms">
-                    <img src="img/tags.webp" alt="Detector de tags con más de 40 herramientas" width="1280" height="800" loading="lazy" decoding="async" />
+                <figure class="reveal ext-shot" style="--d:70ms">
+                    <img src="img/tags.webp" alt="Detector de tags con Google Tag Manager, GA4 y Google Ads y sus IDs" width="1280" height="800" loading="lazy" decoding="async" />
                     <figcaption>Detector de tags</figcaption>
                 </figure>
             </div>
@@ -319,10 +318,11 @@
 
         <section id="contact" class="section section--contact">
             <h2 class="reveal contact__title">Código abierto.</h2>
-            <p class="reveal section__lead" style="margin-inline:auto">Licencia MIT, hecho por Antonio Luis Pérez. Si lo pruebas y algo falla o falta, cuéntamelo.</p>
+            <p class="reveal section__lead" style="margin-inline:auto">Licencia MIT, hecho por Antonio Luis Pérez. Si echas algo en falta o algo falla, propón una mejora o avisa del fallo en GitHub.</p>
 
             <p class="reveal contact__channels">
                 <a href="https://github.com/antonioluisperez/analytics-copilot" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://github.com/antonioluisperez/analytics-copilot/issues/new/choose" target="_blank" rel="noopener">Proponer una mejora ↗</a>
                 <a href="https://www.linkedin.com/in/antonioluisperez/" target="_blank" rel="noopener">LinkedIn ↗</a>
                 <a href="/" data-i18n="lp_back">Volver al inicio</a>
             </p>
