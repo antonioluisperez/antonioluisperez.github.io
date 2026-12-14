@@ -20,5 +20,4 @@ wrangler.jsonc
 .dev.vars
 
 # Notas y herramientas para trabajar en la web, no para el visitante
-CLAUDE.md
 herramientas-dev/
