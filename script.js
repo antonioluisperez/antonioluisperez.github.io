@@ -79,7 +79,6 @@
             stack_certs: 'Certificaciones',
             certs_aria: 'Insignias de certificación',
             stack_lang: 'Inglés, B2 First',
-            stack_az: 'Azure AZ-900, en curso',
 
             proj_tag: 'Proyectos',
             proj_title: 'Proyectos personales',
@@ -307,7 +306,6 @@
             stack_certs: 'Certifications',
             certs_aria: 'Certification badges',
             stack_lang: 'English, B2 First',
-            stack_az: 'Azure AZ-900, in progress',
 
             proj_tag: 'Projects',
             proj_title: 'Personal projects',

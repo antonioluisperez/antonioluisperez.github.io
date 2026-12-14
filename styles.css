@@ -167,8 +167,9 @@ button,
 }
 
 /* Los titulares reparten sus lineas en vez de dejar una palabra huerfana */
-h1, h2, h3,
-.hero__claim,
+h1,
+h2,
+h3,
 .section__title,
 .work__title,
 .tool__title,
@@ -228,7 +229,6 @@ mark {
 :focus-visible {
     outline-color: var(--marca);
 }
-
 
 /* -------- Aparicion al hacer scroll ---------------------------- */
 /* Solo se ocultan si hay JS. Sin JS, .has-js nunca se añade y el contenido
@@ -663,24 +663,6 @@ body.menu-open {
     margin-top: clamp(18px, 3.6vh, 44px);
 }
 
-.hero__owner {
-    margin-top: clamp(24px, 4.2vh, 48px);
-}
-
-.hero__owner a {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    border-bottom: 3px solid var(--marca);
-    padding-bottom: 4px;
-}
-
-.hero__owner a:hover {
-    background: var(--black);
-    border-color: var(--black);
-    color: var(--bg);
-}
-
 .hero__line {
     max-width: 36em;
     margin-top: clamp(16px, 3vh, 28px);
@@ -689,247 +671,10 @@ body.menu-open {
     color: var(--gray-text);
 }
 
-/* -------- Contadores del hero -------------------------------------- */
-.counters {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px clamp(28px, 5vw, 64px);
-    margin-top: clamp(26px, 4vh, 44px);
-}
-
-.counter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-}
-
-.counter__num {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-    line-height: 1.05;
-    letter-spacing: 0.01em;
-    /* Cifras de ancho fijo: el número no baila mientras cuenta */
-    font-variant-numeric: tabular-nums;
-    /* Sin rectangulo negro detras: esa caja existia solo porque el verde
-       fosforito no se leia sobre blanco. El teal si. */
-    color: var(--marca);
-}
-
-.counter__lbl {
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: var(--gray-meta);
-    text-align: center;
-}
-
-@media (max-width: 560px) {
-    .counters {
-        gap: 12px 26px;
-    }
-
-    .counter__lbl {
-        font-size: 0.6rem;
-    }
-}
-
 /* -------- Home de servicios -------------------------------------- */
-/* El claim sustituye al nombre gigante: promesa mas corta de
-   cuerpo porque lleva mas caracteres que un nombre propio. */
-.hero__claim {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.9rem, 4.1vw, 3.5rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin-top: clamp(16px, 3vh, 32px);
-    max-width: 19ch;
-    margin-inline: auto;
-}
-
-/* Los cuatro pasos del proceso, numerados en el color de marca sobre la banda negra */
-.steps {
-    --steps-gap: clamp(28px, 4vw, 52px);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--steps-gap);
-    margin-top: clamp(44px, 6vw, 68px);
-}
-
-/* Cada paso lleva su icono en una caja con borde, y una linea de puntos
-   los cose para que se lea como un recorrido y no como cuatro bloques
-   sueltos. La caja tapa la linea a su paso, de ahi el fondo solido. */
-.step__mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 66px;
-    height: 66px;
-    border: 2px solid var(--marca);
-    background: var(--bg);
-}
-
-.step__ico {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: var(--marca);
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.step__num {
-    position: absolute;
-    top: -11px;
-    left: -11px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 0.86rem;
-    line-height: 1;
-    color: #ffffff;
-    background: var(--marca);
-    padding: 4px 7px;
-}
-
-@media (min-width: 881px) {
-    .steps > * {
-        position: relative;
-    }
-
-    .steps > *:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        top: 33px;
-        left: 78px;
-        /* El negativo saca la linea de su celda y la lleva hasta donde
-           empieza la caja siguiente */
-        right: calc(-1 * var(--steps-gap));
-        height: 3px;
-        background: repeating-linear-gradient(90deg, var(--marca) 0 9px, transparent 9px 20px);
-        opacity: 0.4;
-    }
-}
-
-.steps h3 {
-    margin-top: 20px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    margin-top: 12px;
-}
-
-.steps p {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--gray-text);
-    margin-top: 10px;
-}
-
-@media (max-width: 880px) {
-    .steps {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    /* Sin la linea que los cose, el icono solo en su esquina dejaba toda la
-       fila vacia a su derecha y parecia descolocado. En movil el icono y el
-       titulo van juntos en la misma fila y el texto debajo, a lo ancho. */
-    .steps > * {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 16px;
-        align-items: center;
-    }
-
-    .step__mark {
-        width: 56px;
-        height: 56px;
-    }
-
-    .step__ico {
-        width: 26px;
-        height: 26px;
-    }
-
-    .steps h3 {
-        margin-top: 0;
-    }
-
-    .steps p {
-        grid-column: 1 / -1;
-        margin-top: 8px;
-    }
-}
-
-@media (max-width: 560px) {
-    .steps {
-        grid-template-columns: 1fr;
-        gap: 26px;
-    }
-}
-
-/* -------- Caminos del hero ------------------------------------- */
-.hero__paths {
-    margin-top: clamp(38px, 7vh, 72px);
-}
-
-.hero__paths-label {
-    font-size: clamp(0.8rem, 1.4vw, 1rem);
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    /* Es la promesa de la web y cae sobre el mapa: con el gris claro se
-       quedaba en 2,96:1 y no habia quien la leyera. */
-    color: var(--gray-text);
-}
-
-.hero__paths-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    margin-top: clamp(20px, 3vh, 30px);
-}
-
-.hero__path {
-    display: inline-block;
-    background: var(--bg);
-    font-size: clamp(0.82rem, 1.15vw, 1.02rem);
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    color: var(--black);
-    border: 2px solid var(--black);
-    padding: clamp(14px, 1.6vw, 20px) clamp(20px, 2.4vw, 34px);
-    transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.hero__path:hover {
-    background: var(--black);
-    border-color: var(--black);
-    color: var(--bg);
-}
 
 /* La linea que pesca al otro publico: quien no viene a fichar, viene a
    contratar servicios. Discreta a proposito, los botones mandan. */
-.hero__paths-client {
-    margin-top: clamp(18px, 3vh, 30px);
-    font-size: 0.88rem;
-    color: var(--gray-text);
-}
-
-.hero__paths-client a {
-    font-weight: 700;
-    border-bottom: 2px solid var(--black);
-    padding-bottom: 2px;
-    white-space: nowrap;
-}
-
-.hero__paths-client a:hover {
-    background: var(--black);
-    border-color: var(--black);
-    color: var(--bg);
-}
 
 .hero__cta {
     display: flex;
@@ -965,72 +710,6 @@ body.menu-open {
     text-align: center;
 }
 
-.clients__grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(28px, 4.5vw, 60px);
-    margin: clamp(30px, 5vh, 48px) auto 0;
-    max-width: 1100px;
-}
-
-/* Cada hueco es una caja identica de tamaño fijo: al rotar el grupo, ni la
-   parrilla ni nada por encima se mueve un pixel. Dentro, cada logo se ajusta
-   solo: a los apaisados los limita el ancho y a los cuadrados la altura, asi
-   los cuadrados (Leticia, Sticker Seeds, Viajar a Mexico) salen mas grandes
-   sin reglas aparte. */
-.clients__item {
-    width: clamp(150px, 19vw, 220px);
-    height: clamp(56px, 7.5vw, 88px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* En gris se integran en el poster, igual que las insignias. El multiply
-   borra los fondos blancos o crema que traen algunos logos de origen. */
-.clients__item img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.7;
-    mix-blend-mode: multiply;
-    transition: opacity 0.3s ease, filter 0.3s ease;
-}
-
-.clients__item:hover img {
-    filter: grayscale(0);
-    opacity: 1;
-}
-
-/* Logos con mucho detalle interno (Leticia) piden un empujon extra. El
-   transform no afecta al layout, asi que la caja fija sigue fija. */
-.clients__item--zoom img {
-    transform: scale(1.18);
-}
-
-/* Sumal y Noce solo existen en version blanca: se invierten a negro.
-   Al pasar por encima no hay color que recuperar, solo suben de opacidad. */
-.clients__item--invert img,
-.clients__item--invert:hover img {
-    filter: invert(1) grayscale(1);
-}
-
-/* Rotacion por grupos: el JS esconde los que no tocan y funde el grupo
-   entero con is-out antes de cambiarlo. El display de .clients__item pisa
-   al atributo hidden del navegador, asi que se refuerza aqui. */
-.clients__item[hidden] {
-    display: none;
-}
-
-.clients__grid.is-out .clients__item img {
-    opacity: 0;
-}
-
 /* -------- Reseñas ------------------------------------------------ */
 /* Una reseña cada vez, en fundido. El escenario tiene altura fija para que
    el cambio de cita no mueva nada de alrededor. Sin JS se apilan todas. */
@@ -1045,50 +724,9 @@ body.menu-open {
 
 /* El minimo del stage lo marca la cita mas larga en movil (6 lineas en EN):
    si se queda corto, la cita absoluta desborda sobre la seccion siguiente. */
-.has-js .quotes__stage {
-    position: relative;
-    min-height: clamp(200px, 26vw, 220px);
-    margin-top: clamp(10px, 1.6vw, 20px);
-}
 
 .quote {
     margin-top: clamp(20px, 3vw, 36px);
-}
-
-.has-js .quotes__stage .quote {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-}
-
-.has-js .quotes__stage .quote.is-current {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* Citas fijas en las landings: dos columnas en escritorio, sin rotacion */
-.lp-quotes {
-    display: grid;
-    gap: clamp(36px, 6vw, 64px);
-    margin-top: clamp(40px, 6vw, 64px);
-    text-align: center;
-}
-
-@media (min-width: 881px) {
-    .lp-quotes {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-.lp-quotes .quote {
-    margin: 0;
 }
 
 /* La primera seccion de una landing no necesita el colchon gigante */
@@ -1105,212 +743,11 @@ body.menu-open {
 }
 
 /* -------- Landing de servicio: hero a dos columnas -------------------- */
-/* Solo con la clase lp-hero--split. El patron del medico: a la izquierda
-   los sintomas del cliente, para que sepa que sabemos lo que le pasa; a la
-   derecha el plan con su llamada. Todo cabe en el primer pantallazo.
-   .section.lp-hero--split y no .lp-hero--split a secas: .section va
-   despues en el fichero con la misma especificidad y su padding de 110px
-   pisaba a este. */
-.section.lp-hero--split {
-    min-height: calc(100svh - var(--topbar-h, 90px));
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: clamp(36px, 5vw, 80px);
-    text-align: left;
-    /* Centrado en el primer pantallazo. El truco esta en el padding: pisa el
-       colchon de 110px de .section, que es para separar secciones, no para
-       el hero. Con el colchon fuera, el centrado cabe tambien en pantallas
-       bajas; sin esta regla, era el colchon el que empujaba todo al pliegue. */
-    align-items: center;
-    align-content: center;
-    padding-top: clamp(16px, 2.5vh, 36px);
-    padding-bottom: clamp(20px, 3.5vh, 48px);
-}
-
-.lp-hero--split .section__title {
-    margin-inline: 0;
-}
-
-.lp-hero--split .section__title {
-    font-size: clamp(1.8rem, 3.9vw, 3.2rem);
-    margin-top: 16px;
-}
-
-.lp-pains__tag {
-    margin-top: clamp(20px, 3vh, 36px);
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--marca);
-}
-
-.lp-pains {
-    list-style: none;
-    margin-top: 14px;
-    display: grid;
-    gap: 12px;
-    max-width: 560px;
-}
-
-.lp-pains li {
-    position: relative;
-    padding-left: 24px;
-    color: var(--gray-text);
-    line-height: 1.5;
-}
-
-.lp-pains li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 10px;
-    height: 3px;
-    background: var(--marca);
-}
 
 /* La caja del plan: hoja blanca con el borde en tinta */
-.lp-plan {
-    background: var(--bg);
-    border: 2px solid var(--marca);
-    padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 38px);
-}
-
-.lp-plan__tag {
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--marca);
-}
-
-.lp-plan__steps {
-    list-style: none;
-    counter-reset: paso;
-    margin-top: 18px;
-    display: grid;
-    gap: 16px;
-}
-
-.lp-plan__steps li {
-    counter-increment: paso;
-    position: relative;
-    padding-left: 40px;
-    color: var(--gray-text);
-    line-height: 1.5;
-}
-
-.lp-plan__steps li::before {
-    content: counter(paso);
-    position: absolute;
-    left: 0;
-    top: 0.05em;
-    width: 26px;
-    height: 26px;
-    display: grid;
-    place-items: center;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 0.82rem;
-    color: #ffffff;
-    background: var(--marca);
-}
-
-.lp-plan__cta {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: clamp(22px, 3vh, 30px);
-}
-
-.lp-plan__btn {
-    display: inline-block;
-    font-weight: 700;
-    font-size: 0.86rem;
-    color: #ffffff;
-    background: var(--marca);
-    border: 2px solid var(--marca);
-    padding: 13px 24px;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-
-.lp-plan__btn:hover {
-    background: transparent;
-    color: var(--marca);
-}
-
-.lp-plan__wa {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--gray-text);
-}
-
-.lp-plan__wa:hover {
-    color: var(--marca);
-}
-
-.lp-plan__trust {
-    margin-top: 18px;
-    font-size: 0.74rem;
-    color: var(--gray-meta);
-}
-
-@media (max-width: 880px) {
-    .section.lp-hero--split {
-        grid-template-columns: 1fr;
-        min-height: 0;
-        gap: 30px;
-    }
-}
-
-@media (max-height: 800px) and (min-width: 881px) {
-    .lp-hero--split .section__title {
-        font-size: clamp(1.7rem, 3.4vw, 2.6rem);
-        margin-top: 12px;
-    }
-
-    .lp-pains__tag {
-        margin-top: 18px;
-    }
-
-    .lp-pains {
-        gap: 9px;
-    }
-
-    .lp-plan {
-        padding: clamp(18px, 2.2vw, 26px) clamp(20px, 2.4vw, 30px);
-    }
-
-    .lp-plan__steps {
-        gap: 12px;
-        margin-top: 14px;
-    }
-
-    .lp-plan__cta {
-        margin-top: 18px;
-    }
-
-    .lp-plan__trust {
-        margin-top: 12px;
-    }
-}
 
 .quote[hidden] {
     display: none;
-}
-
-.quote__text {
-    font-style: italic;
-    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
-    line-height: 1.55;
-    max-width: var(--measure);
-    margin-inline: auto;
-}
-
-.quote__by {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    color: var(--gray-meta);
-    margin-top: 18px;
 }
 
 /* -------- Sections ------------------------------------------------ */
@@ -1599,14 +1036,6 @@ body.menu-open {
     }
 }
 
-.stack__tools {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-    color: var(--gray-meta);
-    margin-top: 10px;
-}
-
 /* -------- Certificaciones ---------------------------------------------------- */
 .certs {
     margin-top: clamp(72px, 10vw, 120px);
@@ -1665,7 +1094,7 @@ body.menu-open {
 }
 
 .cert__name {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.005em;
     text-align: center;
@@ -1673,10 +1102,6 @@ body.menu-open {
     color: var(--gray-text);
 }
 
-/* La que aun no esta ganada */
-.cert__name--soon {
-    color: var(--marca);
-}
 
 /* -------- Projects ------------------------------------------------------- */
 .work {
@@ -1726,7 +1151,7 @@ body.menu-open {
 }
 
 .numbers__item dt {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.005em;
     color: var(--gray-meta);
@@ -1969,16 +1394,6 @@ body.menu-open {
     color: var(--marca);
 }
 
-.post__hero {
-    margin-top: clamp(28px, 4vw, 40px);
-}
-
-.post__hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
 .post h2 {
     font-family: var(--display);
     font-weight: 700;
@@ -2042,8 +1457,22 @@ body.menu-open {
     vertical-align: top;
 }
 
+/* En moviles estrechos la tabla no cabia y cortaba la ultima columna:
+   menos relleno y las palabras largas pueden partirse con guion */
+@media (max-width: 420px) {
+    .post table {
+        font-size: 0.8rem;
+    }
+
+    .post th,
+    .post td {
+        padding: 8px 6px;
+        hyphens: auto;
+    }
+}
+
 .post th {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.005em;
     color: var(--black);
@@ -2116,7 +1545,7 @@ body.menu-open {
 }
 
 .ext-shot figcaption {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.005em;
     color: var(--gray-meta);
@@ -2198,25 +1627,11 @@ body.menu-open {
 }
 
 .release__text code,
-.release__note code,
 .post code {
     font-family: var(--mono);
     font-size: 0.88em;
     padding: 1px 5px;
     background: #eef2f8;
-}
-
-.release__note {
-    margin-top: 22px;
-    padding: 16px 20px;
-    border-left: 4px solid var(--marca);
-    background: var(--bg);
-}
-
-.release__note p {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: var(--gray-text);
 }
 
 .release__links {
@@ -2237,32 +1652,12 @@ body.menu-open {
     border-top: 2px solid var(--gray-ghost);
 }
 
-.release__shot {
-    margin-top: 20px;
-    border: 1px solid var(--linea);
-    background: #1f2937;
-}
-
-.release__shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1280 / 800;
-}
-
-.release__shot figcaption {
-    padding: 10px 14px;
-    font-size: 0.76rem;
-    color: var(--gray-meta);
-    background: var(--bg);
-}
-
 /* La tarjeta nueva de la parrilla se señala con una etiqueta */
 .ext-new {
     display: inline-block;
     vertical-align: middle;
     margin-left: 8px;
-    font-size: 0.62rem;
+    font-size: 0.72rem;
     font-weight: 700;
     color: #ffffff;
     background: var(--marca);
@@ -2335,7 +1730,7 @@ body.menu-open {
 }
 
 .post .post__key-tag {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--marca);
     margin-bottom: 14px;
@@ -2366,100 +1761,12 @@ body.menu-open {
     background: var(--marca);
 }
 
-/* El precio del curso, dentro de la caja del plan */
-.lp-plan__price {
-    margin-top: 14px;
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.lp-plan__price b {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2rem, 3.4vw, 2.8rem);
-    line-height: 1;
-    color: var(--marca);
-}
-
-.lp-plan__price span {
-    font-size: 0.78rem;
-    color: var(--gray-meta);
-}
-
-/* El temario reutiliza el acordeon del FAQ; solo se aprieta un poco */
-.syllabus {
-    margin-top: clamp(30px, 4vw, 46px);
-    border-top: 2px solid var(--black);
-    max-width: 860px;
-}
-
 /* -------- Preguntas frecuentes ---------------------------------------- */
 /* Con <details> nativo: se abre sin una linea de JavaScript, funciona con
    teclado y el buscador lee el contenido aunque este plegado. */
 .faq {
     margin-top: clamp(34px, 5vw, 52px);
     border-top: 2px solid var(--black);
-}
-
-.faq__item {
-    border-bottom: 2px solid var(--gray-ghost);
-}
-
-.faq__item summary {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(16px, 3vw, 36px);
-    padding: clamp(17px, 2.2vw, 23px) 0;
-    cursor: pointer;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(0.98rem, 1.8vw, 1.2rem);
-    line-height: 1.32;
-    letter-spacing: -0.01em;
-    /* Fuera la flecha del navegador, que cambia de forma en cada uno */
-    list-style: none;
-}
-
-.faq__item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq__item summary:hover {
-    color: var(--marca);
-}
-
-/* El mismo signo hace de abrir y de cerrar: girado 45 grados, el mas se
-   convierte en una equis */
-.faq__item summary::after {
-    content: "+";
-    flex-shrink: 0;
-    font-size: 1.45em;
-    line-height: 0.82;
-    color: var(--marca);
-    transition: transform 0.2s ease;
-}
-
-.faq__item[open] summary::after {
-    transform: rotate(45deg);
-}
-
-.faq__a {
-    padding-bottom: clamp(19px, 2.5vw, 27px);
-    max-width: var(--measure);
-}
-
-.faq__a p {
-    color: var(--gray-text);
-    line-height: 1.62;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .faq__item summary::after {
-        transition: none;
-    }
 }
 
 /* -------- Contact ------------------------------------------------------------ */
@@ -2571,12 +1878,6 @@ body.menu-open {
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--gray-meta);
-}
-
-.contact-aside__note {
-    font-size: 0.85rem;
-    color: var(--gray-meta);
-    margin-top: 22px;
 }
 
 /* -------- Formulario de contacto -------------------------------------------- */
@@ -2841,52 +2142,13 @@ body.menu-open {
         margin-top: clamp(8px, 1.6vh, 20px);
     }
 
-    .hero__owner {
-        margin-top: clamp(14px, 2.4vh, 26px);
-    }
-
-    .hero__paths {
-        margin-top: clamp(20px, 3.4vh, 38px);
-    }
-
-    .hero__paths-list {
-        margin-top: clamp(12px, 2vh, 20px);
-    }
-
-    .hero__path {
-        font-size: clamp(0.74rem, 1vw, 0.9rem);
-        padding: 11px 16px;
-        border-width: 2px;
-    }
-
-    .hero__paths-client {
-        margin-top: clamp(12px, 2vh, 20px);
-        font-size: 0.8rem;
-    }
-
     /* Con poca altura los contadores se aprietan para no expulsar a los
        logos de clientes del primer pantallazo */
-    .counters {
-        margin-top: clamp(14px, 2.2vh, 24px);
-        gap: 8px clamp(22px, 4vw, 44px);
-    }
-
-    .counter__num {
-        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-    }
-
-    .counter__lbl {
-        font-size: 0.58rem;
-    }
 
     .clients {
         padding-top: clamp(20px, 3.5vh, 36px);
     }
 
-    .clients__item {
-        width: clamp(130px, 16vw, 180px);
-        height: clamp(44px, 6vh, 64px);
-    }
 }
 
 @media (max-width: 640px) {
